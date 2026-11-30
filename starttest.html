@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KS9Z7GC6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Startpagina</title>
@@ -15,384 +9,90 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root {
-  --bg: #EEF2FF;
-  --fg: #0F1824;
-  --accent: #2458F5;
-  --accent-fg: #FFFFFF;
-  --muted: #566274;
-  --surface: #FFFFFF;
-  --glass: rgba(255, 255, 255, 0.72);
-  --line: rgba(15, 24, 36, 0.12);
-  --mark-bg: #0F1824;
-  --mark-fg: #FFFFFF;
-  --shadow: 0 18px 44px -22px rgba(15, 24, 36, 0.35);
-  --bot-bg: rgba(255,255,255,0.88);
-  --k: 1;
+  --bg: #EEF2FF; --fg: #0F1824; --accent: #2458F5; --accent-fg: #FFFFFF; --muted: #566274;
+  --surface: #FFFFFF; --glass: rgba(255, 255, 255, 0.72); --line: rgba(15, 24, 36, 0.12);
+  --mark-bg: #0F1824; --mark-fg: #FFFFFF; --shadow: 0 18px 44px -22px rgba(15, 24, 36, 0.35);
+  --bot-bg: rgba(255,255,255,0.88); --k: 1;
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B1017;
-    --fg: #F1F5FA;
-    --accent: #7AA0FF;
-    --accent-fg: #0A1222;
-    --muted: #A3AFC0;
-    --surface: #141C27;
-    --glass: rgba(20, 28, 39, 0.72);
-    --line: rgba(255, 255, 255, 0.14);
-    --mark-bg: #7AA0FF;
-    --mark-fg: #0A1222;
-    --shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
-    --bot-bg: rgba(20, 28, 39, 0.92);
-    --k: 0.6;
-    color-scheme: dark;
+    --bg: #0B1017; --fg: #F1F5FA; --accent: #7AA0FF; --accent-fg: #0A1222; --muted: #A3AFC0;
+    --surface: #141C27; --glass: rgba(20, 28, 39, 0.72); --line: rgba(255, 255, 255, 0.14);
+    --mark-bg: #7AA0FF; --mark-fg: #0A1222; --shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
+    --bot-bg: rgba(20, 28, 39, 0.92); --k: 0.6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B1017;
-  --fg: #F1F5FA;
-  --accent: #7AA0FF;
-  --accent-fg: #0A1222;
-  --muted: #A3AFC0;
-  --surface: #141C27;
-  --glass: rgba(20, 28, 39, 0.72);
-  --line: rgba(255, 255, 255, 0.14);
-  --mark-bg: #7AA0FF;
-  --mark-fg: #0A1222;
-  --shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
-  --bot-bg: rgba(20, 28, 39, 0.92);
-  --k: 0.6;
-  color-scheme: dark;
+  --bg: #0B1017; --fg: #F1F5FA; --accent: #7AA0FF; --accent-fg: #0A1222; --muted: #A3AFC0;
+  --surface: #141C27; --glass: rgba(20, 28, 39, 0.72); --line: rgba(255, 255, 255, 0.14);
+  --mark-bg: #7AA0FF; --mark-fg: #0A1222; --shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
+  --bot-bg: rgba(20, 28, 39, 0.92); --k: 0.6; color-scheme: dark;
 }
 html { height: 100%; }
-body {
-  margin: 0;
-  min-height: 100%;
-  display: grid;
-  place-items: center;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  padding: 32px 16px 96px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+body { margin: 0; min-height: 100%; display: grid; place-items: center; overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; padding: 32px 16px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .blobs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-.blob {
-  position: absolute;
-  left: var(--x); top: var(--y);
-  width: var(--w); height: var(--h);
-  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 50%, transparent) 40%, transparent 100%);
-  opacity: calc(var(--o) * var(--k));
-  animation: drift var(--t) ease-in-out infinite alternate;
-  animation-delay: var(--d, 0s);
-  will-change: transform;
-}
-@keyframes drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(var(--dx), var(--dy), 0) scale(1.18); }
-}
-.b1 { --c: #2F6BFF; --x: 28%;  --y: -6%;  --w: 110vw; --h: 78vh;  --o: 0.95; --dx: 22vw;  --dy: 12vh;  --t: 14s; }
-.b2 { --c: #9B7BFF; --x: 105%; --y: 8%;   --w: 80vw;  --h: 90vh;  --o: 0.82; --dx: -20vw; --dy: 14vh;  --t: 17s; --d: -5s; }
-.b3 { --c: #35C6FF; --x: -6%;  --y: 58%;  --w: 68vw;  --h: 100vh; --o: 0.78; --dx: 18vw;  --dy: -14vh; --t: 15s; --d: -2s; }
-.b4 { --c: #FF9F4A; --x: 2%;   --y: 108%; --w: 100vw; --h: 82vh;  --o: 0.95; --dx: 20vw;  --dy: -13vh; --t: 19s; --d: -8s; }
-.b5 { --c: #FF5FA2; --x: 95%;  --y: 110%; --w: 100vw; --h: 82vh;  --o: 0.95; --dx: -22vw; --dy: -14vh; --t: 16s; --d: -11s; }
-.b6 { --c: #FFD36B; --x: 52%;  --y: 112%; --w: 75vw;  --h: 55vh;  --o: 0.6;  --dx: 18vw;  --dy: -11vh; --t: 21s; --d: -13s; }
-.center {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  transform: translateY(-3vh);
-}
-h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.4rem, 10vw, 13rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-  text-align: center;
-}
+.blob { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 50%, transparent) 40%, transparent 100%); opacity: calc(var(--o) * var(--k)); animation: drift var(--t) ease-in-out infinite alternate; animation-delay: var(--d, 0s); will-change: transform; }
+@keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.18); } }
+.b1 { --c: #2F6BFF; --x: 28%; --y: -6%; --w: 110vw; --h: 78vh; --o: 0.95; --dx: 22vw; --dy: 12vh; --t: 14s; }
+.b2 { --c: #9B7BFF; --x: 105%; --y: 8%; --w: 80vw; --h: 90vh; --o: 0.82; --dx: -20vw; --dy: 14vh; --t: 17s; --d: -5s; }
+.b3 { --c: #35C6FF; --x: -6%; --y: 58%; --w: 68vw; --h: 100vh; --o: 0.78; --dx: 18vw; --dy: -14vh; --t: 15s; --d: -2s; }
+.b4 { --c: #FF9F4A; --x: 2%; --y: 108%; --w: 100vw; --h: 82vh; --o: 0.95; --dx: 20vw; --dy: -13vh; --t: 19s; --d: -8s; }
+.b5 { --c: #FF5FA2; --x: 95%; --y: 110%; --w: 100vw; --h: 82vh; --o: 0.95; --dx: -22vw; --dy: -14vh; --t: 16s; --d: -11s; }
+.b6 { --c: #FFD36B; --x: 52%; --y: 112%; --w: 75vw; --h: 55vh; --o: 0.6; --dx: 18vw; --dy: -11vh; --t: 21s; --d: -13s; }
+.center { position: relative; width: 100%; display: flex; justify-content: center; transform: translateY(-3vh); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(3.4rem, 10vw, 13rem); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; text-align: center; }
 h1 .name { color: var(--accent); }
-.search-fab {
-  position: fixed;
-  z-index: 5;
-  left: calc(16px + env(safe-area-inset-left, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  height: 48px;
-  width: 48px;
-  padding: 0;
-  border-radius: 999px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-              padding 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-              gap 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.15s ease;
-  cursor: pointer;
-}
-.search-fab:hover,
-.search-fab:focus-within,
-.search-fab.open {
-  width: min(340px, calc(100vw - 100px));
-  padding: 0 14px;
-  gap: 10px;
-  cursor: text;
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-}
-.search-fab .ico {
-  flex: none;
-  width: 22px; height: 22px;
-  margin-left: 13px;
-  color: var(--muted);
-  transition: margin 0.28s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease;
-  pointer-events: none;
-}
-.search-fab:hover .ico,
-.search-fab:focus-within .ico,
-.search-fab.open .ico {
-  margin-left: 0;
-  color: var(--accent);
-}
-.search-fab input {
-  flex: 1;
-  min-width: 0;
-  width: 0;
-  opacity: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--fg);
-  font: inherit;
-  font-size: 1.05rem;
-  padding: 10px 0;
-  transition: opacity 0.2s ease 0.04s;
-}
-.search-fab:hover input,
-.search-fab:focus-within input,
-.search-fab.open input {
-  width: auto;
-  opacity: 1;
-}
+.search-fab { position: fixed; z-index: 5; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; height: 48px; width: 48px; padding: 0; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), padding 0.28s cubic-bezier(0.4, 0, 0.2, 1), gap 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s ease; cursor: pointer; }
+.search-fab:hover, .search-fab:focus-within, .search-fab.open { width: min(340px, calc(100vw - 100px)); padding: 0 14px; gap: 10px; cursor: text; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.search-fab .ico { flex: none; width: 22px; height: 22px; margin-left: 13px; color: var(--muted); transition: margin 0.28s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease; pointer-events: none; }
+.search-fab:hover .ico, .search-fab:focus-within .ico, .search-fab.open .ico { margin-left: 0; color: var(--accent); }
+.search-fab input { flex: 1; min-width: 0; width: 0; opacity: 0; border: 0; outline: none; background: transparent; color: var(--fg); font: inherit; font-size: 1.05rem; padding: 10px 0; transition: opacity 0.2s ease 0.04s; }
+.search-fab:hover input, .search-fab:focus-within input, .search-fab.open input { width: auto; opacity: 1; }
 .search-fab input::placeholder { color: var(--muted); }
-.nexi-fab {
-  position: fixed;
-  z-index: 6;
-  right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition:
-    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.15s ease;
-}
-.nexi-fab:hover,
-.nexi-fab.open,
-.nexi-fab:focus-within {
-  width: min(300px, calc(100vw - 32px));
-  height: 158px;
-  border-radius: 18px;
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-.nexi-toggle {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-  transition: opacity 0.15s ease;
-}
-.nexi-fab:hover .nexi-toggle,
-.nexi-fab.open .nexi-toggle,
-.nexi-fab:focus-within .nexi-toggle {
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-}
-.mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-}
+.nexi-fab { position: fixed; z-index: 6; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s ease; }
+.nexi-fab:hover, .nexi-fab.open, .nexi-fab:focus-within { width: min(300px, calc(100vw - 32px)); height: 158px; border-radius: 18px; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.nexi-toggle { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; padding: 0; transition: opacity 0.15s ease; }
+.nexi-fab:hover .nexi-toggle, .nexi-fab.open .nexi-toggle, .nexi-fab:focus-within .nexi-toggle { opacity: 0; pointer-events: none; position: absolute; }
+.mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
 .mark.fallback { background: var(--mark-bg); color: var(--mark-fg); }
 .mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.nexi-panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease 0.08s;
-}
-.nexi-fab:hover .nexi-panel,
-.nexi-fab.open .nexi-panel,
-.nexi-fab:focus-within .nexi-panel {
-  opacity: 1;
-  pointer-events: auto;
-}
-.nexi-last {
-  flex: 1;
-  padding: 12px 14px 4px;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--fg);
-  overflow-y: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  min-height: 0;
-}
+.nexi-panel { display: flex; flex-direction: column; height: 100%; opacity: 0; pointer-events: none; transition: opacity 0.2s ease 0.08s; }
+.nexi-fab:hover .nexi-panel, .nexi-fab.open .nexi-panel, .nexi-fab:focus-within .nexi-panel { opacity: 1; pointer-events: auto; }
+.nexi-last { flex: 1; padding: 12px 14px 4px; font-size: 0.9rem; line-height: 1.45; color: var(--fg); overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 0; }
 .nexi-last:empty { display: none; }
-.nexi-last.system {
-  color: var(--muted);
-  font-style: italic;
-  font-size: 0.85rem;
-}
-.nexi-composer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px 12px;
-  flex-shrink: 0;
-}
-.nexi-composer input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
-  color: var(--fg);
-  font: inherit;
-  font-size: 0.95rem;
-  padding: 10px 14px;
-  outline: none;
-}
+.nexi-last.system { color: var(--muted); font-style: italic; font-size: 0.85rem; }
+.nexi-composer { display: flex; align-items: center; gap: 8px; padding: 6px 10px 12px; flex-shrink: 0; }
+.nexi-composer input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 65%, transparent); color: var(--fg); font: inherit; font-size: 0.95rem; padding: 10px 14px; outline: none; }
 .nexi-composer input:focus { border-color: var(--accent); }
 .nexi-composer input::placeholder { color: var(--muted); }
-.nexi-send {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-fg);
-  font-size: 1rem;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
+.nexi-send { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: 1rem; display: grid; place-items: center; cursor: pointer; }
 .nexi-send:hover { filter: brightness(1.1); }
 .nexi-send:disabled { opacity: 0.45; cursor: default; }
-.sr {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .blob { animation: none; }
-  .search-fab, .nexi-fab { transition: none; }
-}
-/* ===== Pico - alleen thuis, anders helemaal verborgen ===== */
-.pico-pill{
-  position:fixed; z-index:5;
-  left: calc(16px + env(safe-area-inset-left, 0px));
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  display:none;
-  align-items:center; gap:8px;
-  padding:9px 14px; border-radius:999px;
-  background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  border:1px solid var(--line); box-shadow: var(--shadow);
-  font-size:13px; font-weight:600;
-}
-.pico-dot{ width:10px; height:10px; border-radius:50%; background:#94a3b8; flex:none; }
-.pico-dot.aan{ background:#22c55e; box-shadow:0 0 10px #22c55e; }
-.pico-dot.uit{ background:#64748b; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } .search-fab, .nexi-fab { transition: none; } }
+/* Pico - alleen thuis, anders helemaal verborgen */
+.pico-pill{ position:fixed; z-index:5; left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); display:none; align-items:center; padding:9px 14px; border-radius:999px; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border:1px solid var(--line); box-shadow: var(--shadow); }
+.pico-pill iframe{ border:0; width:250px; height:22px; overflow:hidden; display:block; }
 </style>
 </head>
 <body>
-
-<div class="blobs" aria-hidden="true">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-  <div class="blob b4"></div>
-  <div class="blob b5"></div>
-  <div class="blob b6"></div>
-</div>
-
-<!-- Pico - staat standaard op verborgen, wordt alleen zichtbaar als Pico thuis gevonden wordt -->
-<div class="pico-pill" id="picoPill">
-  <span class="pico-dot" id="picoDot"></span>
-  <span id="picoTekst"></span>
-</div>
-
-<main class="center">
-  <h1>Hallo, <span class="name">Jim</span>.</h1>
-</main>
-
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div><div class="blob b6"></div></div>
+<!-- Pico - staat op verborgen, wordt alleen zichtbaar als Pico thuis gevonden wordt -->
+<div class="pico-pill" id="picoPill"><iframe id="picoFrame" src=""></iframe></div>
+<main class="center"><h1>Hallo, <span class="name">Jim</span>.</h1></main>
 <form class="search-fab" id="searchForm" role="search" title="Zoeken">
-  <svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="7"></circle>
-    <path d="m20 20-3.5-3.5"></path>
-  </svg>
+  <svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
   <label class="sr" for="q">Zoekopdracht</label>
   <input id="q" type="search" name="q" placeholder="Zoek op Bing" autocomplete="off" enterkeyhint="search">
 </form>
-
 <div class="nexi-fab" id="nexiFab" title="Nexi">
-  <button type="button" class="nexi-toggle" id="nexiToggle" aria-label="Open Nexi">
-    <span class="mark" id="nexiMark">
-      <img id="nexiLogo" src="https://jimisdebest.github.io/nexi/logo.png" alt="" width="30" height="30">
-      <span id="nexiN" hidden>N</span>
-    </span>
-  </button>
-  <div class="nexi-panel">
-    <div class="nexi-last" id="nexiLast"></div>
-    <form class="nexi-composer" id="nexiForm">
-      <label class="sr" for="nexiInput">Bericht</label>
-      <input id="nexiInput" type="text" placeholder="Typ een bericht…" autocomplete="off">
-      <button type="submit" class="nexi-send" id="nexiSend" title="Versturen">↑</button>
-    </form>
+  <button type="button" class="nexi-toggle" id="nexiToggle" aria-label="Open Nexi"><span class="mark" id="nexiMark"><img id="nexiLogo" src="https://jimisdebest.github.io/nexi/logo.png" alt="" width="30" height="30"><span id="nexiN" hidden>N</span></span></button>
+  <div class="nexi-panel"><div class="nexi-last" id="nexiLast"></div>
+    <form class="nexi-composer" id="nexiForm"><label class="sr" for="nexiInput">Bericht</label><input id="nexiInput" type="text" placeholder="Typ een bericht…" autocomplete="off"><button type="submit" class="nexi-send" id="nexiSend" title="Versturen">↑</button></form>
   </div>
 </div>
-
 <script>
 (function () {
   var searchForm = document.getElementById('searchForm');
@@ -400,348 +100,55 @@ h1 .name { color: var(--accent); }
   var nexiFab = document.getElementById('nexiFab');
   var nexiInput = document.getElementById('nexiInput');
   var nexiToggle = document.getElementById('nexiToggle');
-  searchForm.addEventListener('click', function () {
-    if (document.activeElement !== searchInput) searchInput.focus();
-  });
-  searchForm.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var v = searchInput.value.trim();
-    var a = document.createElement('a');
-    a.href = v ? 'https://www.bing.com/search?q=' + encodeURIComponent(v) : 'https://www.bing.com/';
-    a.target = '_top';
-    a.rel = 'noopener noreferrer';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  });
-  window.addEventListener('pageshow', function () {
-    searchInput.value = '';
-    searchForm.classList.remove('open');
-    searchInput.blur();
-    nexiFab.classList.remove('open');
-  });
-  document.addEventListener('keydown', function (e) {
-    var tag = document.activeElement && document.activeElement.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key.length === 1 || e.key === 'Backspace') {
-      e.preventDefault();
-      searchForm.classList.add('open');
-      searchInput.focus();
-      if (e.key === 'Backspace') {
-        searchInput.value = searchInput.value.slice(0, -1);
-      } else {
-        searchInput.value += e.key;
-      }
-    }
-  }, true);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      searchForm.classList.remove('open');
-      searchInput.blur();
-      searchInput.value = '';
-      nexiFab.classList.remove('open');
-      nexiInput.blur();
-    }
-  });
-  nexiToggle.addEventListener('click', function (e) {
-    e.stopPropagation();
-    nexiFab.classList.add('open');
-    setTimeout(function () { nexiInput.focus(); }, 50);
-  });
-  nexiFab.addEventListener('mouseleave', function () {
-    if (!nexiFab.contains(document.activeElement)) {
-      nexiFab.classList.remove('open');
-    }
-  });
-  nexiInput.addEventListener('blur', function () {
-    setTimeout(function () {
-      if (!nexiFab.matches(':hover') && !nexiFab.contains(document.activeElement)) {
-        nexiFab.classList.remove('open');
-      }
-    }, 120);
-  });
-  var mark = document.getElementById('nexiMark');
-  var logo = document.getElementById('nexiLogo');
-  var letter = document.getElementById('nexiN');
-  function logoFallback() {
-    mark.classList.add('fallback');
-    letter.hidden = false;
-    if (logo.parentNode) logo.parentNode.removeChild(logo);
-  }
-  logo.addEventListener('error', logoFallback);
-  if (logo.complete && logo.naturalWidth === 0) logoFallback();
-  var LEARN_KEY = 'nexi_start_learned_v1';
-  var UNKNOWN_BELOW = 0.35;
-  var qaDatabase = [];
-  var learned = [];
-  var pendingLearn = null;
-  var thinking = false;
-  try {
-    learned = JSON.parse(localStorage.getItem(LEARN_KEY) || '[]');
-    if (!Array.isArray(learned)) learned = [];
-  } catch (e) { learned = []; }
-  function saveLearned() {
-    try { localStorage.setItem(LEARN_KEY, JSON.stringify(learned)); } catch (e) {}
-  }
-  function normalize(s) {
-    return String(s || '')
-      .toLowerCase()
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
+  searchForm.addEventListener('click', function () { if (document.activeElement !== searchInput) searchInput.focus(); });
+  searchForm.addEventListener('submit', function (ev) { ev.preventDefault(); var v = searchInput.value.trim(); var a = document.createElement('a'); a.href = v ? 'https://www.bing.com/search?q=' + encodeURIComponent(v) : 'https://www.bing.com/'; a.target = '_top'; a.rel = 'noopener noreferrer'; document.body.appendChild(a); a.click(); a.remove(); });
+  window.addEventListener('pageshow', function () { searchInput.value = ''; searchForm.classList.remove('open'); searchInput.blur(); nexiFab.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { var tag = document.activeElement && document.activeElement.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA') return; if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key.length === 1 || e.key === 'Backspace') { e.preventDefault(); searchForm.classList.add('open'); searchInput.focus(); if (e.key === 'Backspace') { searchInput.value = searchInput.value.slice(0, -1); } else { searchInput.value += e.key; } } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { searchForm.classList.remove('open'); searchInput.blur(); searchInput.value = ''; nexiFab.classList.remove('open'); nexiInput.blur(); } });
+  nexiToggle.addEventListener('click', function (e) { e.stopPropagation(); nexiFab.classList.add('open'); setTimeout(function () { nexiInput.focus(); }, 50); });
+  nexiFab.addEventListener('mouseleave', function () { if (!nexiFab.contains(document.activeElement)) { nexiFab.classList.remove('open'); } });
+  nexiInput.addEventListener('blur', function () { setTimeout(function () { if (!nexiFab.matches(':hover') && !nexiFab.contains(document.activeElement)) { nexiFab.classList.remove('open'); } }, 120); });
+  var mark = document.getElementById('nexiMark'); var logo = document.getElementById('nexiLogo'); var letter = document.getElementById('nexiN');
+  function logoFallback() { mark.classList.add('fallback'); letter.hidden = false; if (logo.parentNode) logo.parentNode.removeChild(logo); }
+  logo.addEventListener('error', logoFallback); if (logo.complete && logo.naturalWidth === 0) logoFallback();
+  var LEARN_KEY = 'nexi_start_learned_v1'; var UNKNOWN_BELOW = 0.35; var qaDatabase = []; var learned = []; var pendingLearn = null; var thinking = false;
+  try { learned = JSON.parse(localStorage.getItem(LEARN_KEY) || '[]'); if (!Array.isArray(learned)) learned = []; } catch (e) { learned = []; }
+  function saveLearned() { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learned)); } catch (e) {} }
+  function normalize(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim(); }
   var STOP = new Set(['de','het','een','ik','je','jij','we','wij','ze','zij','mij','me','is','was','zijn','ben','heb','heeft','had','en','of','maar','dat','dit','wat','hoe','waar','wie','aan','in','op','voor','van','met','naar','the','a','an','and','or','are','you','i','it','to','can','my','your']);
-  function tokenize(s) {
-    return normalize(s).split(' ').filter(function (w) { return w.length > 1 && !STOP.has(w); });
-  }
-  function similarity(a, b) {
-    if (!a || !b) return 0;
-    if (a === b) return 1;
-    var m = a.length, n = b.length;
-    if (!m || !n) return 0;
-    var dp = new Array(n + 1);
-    for (var j = 0; j <= n; j++) dp[j] = j;
-    for (var i = 1; i <= m; i++) {
-      var prev = dp[0];
-      dp[0] = i;
-      for (var j = 1; j <= n; j++) {
-        var tmp = dp[j];
-        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-        prev = tmp;
-      }
-    }
-    return 1 - dp[n] / Math.max(m, n);
-  }
-  function dice(a, b) {
-    if (a.length < 2 || b.length < 2) return a === b ? 1 : 0;
-    var A = new Set(), B = new Set();
-    for (var i = 0; i < a.length - 1; i++) A.add(a.slice(i, i + 2));
-    for (var i = 0; i < b.length - 1; i++) B.add(b.slice(i, i + 2));
-    var inter = 0;
-    A.forEach(function (g) { if (B.has(g)) inter++; });
-    return (2 * inter) / (A.size + B.size);
-  }
-  function score(query, target) {
-    var q = normalize(query), t = normalize(target);
-    if (!q || !t) return 0;
-    if (q === t) return 1;
-    var qw = tokenize(q), tw = tokenize(t);
-    if (!qw.length || !tw.length) return 0;
-    var tSet = new Set(tw);
-    var exact = 0, fuzzy = 0;
-    qw.forEach(function (w) {
-      if (tSet.has(w)) { exact++; return; }
-      var best = 0;
-      tw.forEach(function (tw2) {
-        var s = similarity(w, tw2);
-        if (s > best) best = s;
-      });
-      if (best >= 0.82) fuzzy += best;
-    });
-    var tokenScore = (exact + fuzzy * 0.85) / Math.max(qw.length, tw.length);
-    var bg = dice(q, t);
-    var s = 0.60 * tokenScore + 0.35 * bg;
-    if (exact === qw.length && qw.length >= 2) s += 0.10;
-    if (t.includes(q) || q.includes(t)) s += 0.12;
-    return Math.min(1, s);
-  }
-  function bestMatch(db, text) {
-    var best = null, highest = 0;
-    db.forEach(function (item) {
-      var s = score(text, item.vraag);
-      if (s > highest) { highest = s; best = item; }
-    });
-    return { match: best, score: highest };
-  }
-  function formatAnswer(text) {
-    var t = String(text || '').trim();
-    if (!t) return '';
-    t = t.charAt(0).toUpperCase() + t.slice(1);
-    if (!/[.!?…]$/.test(t)) t += '.';
-    return t;
-  }
-  function looksLikeQuestion(text) {
-    var t = String(text).trim().toLowerCase();
-    if (!t) return false;
-    if (t.endsWith('?')) return true;
-    return /^(wat|hoe|waar|wanneer|waarom|wie|welke|is|kan|kun|heb|heeft|doet|denk|vind|wil|mag|moet)\b/i.test(t);
-  }
+  function tokenize(s) { return normalize(s).split(' ').filter(function (w) { return w.length > 1 && !STOP.has(w); }); }
+  function similarity(a, b) { if (!a || !b) return 0; if (a === b) return 1; var m = a.length, n = b.length; if (!m || !n) return 0; var dp = new Array(n + 1); for (var j = 0; j <= n; j++) dp[j] = j; for (var i = 1; i <= m; i++) { var prev = dp[0]; dp[0] = i; for (var j = 1; j <= n; j++) { var tmp = dp[j]; dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp; } } return 1 - dp[n] / Math.max(m, n); }
+  function dice(a, b) { if (a.length < 2 || b.length < 2) return a === b ? 1 : 0; var A = new Set(), B = new Set(); for (var i = 0; i < a.length - 1; i++) A.add(a.slice(i, i + 2)); for (var i = 0; i < b.length - 1; i++) B.add(b.slice(i, i + 2)); var inter = 0; A.forEach(function (g) { if (B.has(g)) inter++; }); return (2 * inter) / (A.size + B.size); }
+  function score(query, target) { var q = normalize(query), t = normalize(target); if (!q || !t) return 0; if (q === t) return 1; var qw = tokenize(q), tw = tokenize(t); if (!qw.length || !tw.length) return 0; var tSet = new Set(tw); var exact = 0, fuzzy = 0; qw.forEach(function (w) { if (tSet.has(w)) { exact++; return; } var best = 0; tw.forEach(function (tw2) { var s = similarity(w, tw2); if (s > best) best = s; }); if (best >= 0.82) fuzzy += best; }); var tokenScore = (exact + fuzzy * 0.85) / Math.max(qw.length, tw.length); var bg = dice(q, t); var s = 0.60 * tokenScore + 0.35 * bg; if (exact === qw.length && qw.length >= 2) s += 0.10; if (t.includes(q) || q.includes(t)) s += 0.12; return Math.min(1, s); }
+  function bestMatch(db, text) { var best = null, highest = 0; db.forEach(function (item) { var s = score(text, item.vraag); if (s > highest) { highest = s; best = item; } }); return { match: best, score: highest }; }
+  function formatAnswer(text) { var t = String(text || '').trim(); if (!t) return ''; t = t.charAt(0).toUpperCase() + t.slice(1); if (!/[.!?…]$/.test(t)) t += '.'; return t; }
+  function looksLikeQuestion(text) { var t = String(text).trim().toLowerCase(); if (!t) return false; if (t.endsWith('?')) return true; return /^(wat|hoe|waar|wanneer|waarom|wie|welke|is|kan|kun|heb|heeft|doet|denk|vind|wil|mag|moet)\b/i.test(t); }
   var SKIP = new Set(['ja','nee','ok','oke','oké','dank','thanks','bedankt','yes','no','tuurlijk','zeker','goed','prima','top','nice','haha','lol','hm','hmm']);
-  async function loadResponses() {
-    try {
-      var res = await fetch('https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt');
-      if (!res.ok) throw new Error();
-      var text = await res.text();
-      qaDatabase = text.split(/\r?\n/).map(function (line) {
-        var i = line.indexOf('=');
-        if (i < 0) return null;
-        var vraag = line.slice(0, i).trim();
-        var antwoord = line.slice(i + 1).trim();
-        if (!vraag || !antwoord) return null;
-        return { vraag: vraag, antwoord: antwoord };
-      }).filter(Boolean);
-    } catch (e) {
-      qaDatabase = [];
-    }
-  }
-  function getAnswer(text) {
-    if (/\b(hoe|wat)\b.*\b(leer|leren|train)/i.test(text) || /leer.*(je|jij|nex)/i.test(text)) {
-      return {
-        answer: 'Ik leer terwijl we praten. Als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht.\n\nHandmatig: /leer vraag = antwoord\nLijst: /lijst',
-        matched: true
-      };
-    }
-    if (/wat kun je|wat kan je|^help$/i.test(text)) {
-      return {
-        answer: 'Ik ben Nexi. Ik leer van jouw antwoorden.\n\n• Weet ik iets niet → typ het antwoord\n• /leer vraag = antwoord\n• /lijst\n• /verwijder vraag',
-        matched: true
-      };
-    }
-    var learnedMatch = bestMatch(learned, text);
-    var baseMatch = bestMatch(qaDatabase, text);
-    var match = null, best = 0;
-    if (learnedMatch.match && learnedMatch.score > best) {
-      match = learnedMatch.match; best = learnedMatch.score;
-    }
-    if (baseMatch.match && baseMatch.score > best) {
-      match = baseMatch.match; best = baseMatch.score;
-    }
-    if (match && best >= UNKNOWN_BELOW) {
-      return { answer: match.antwoord, matched: true };
-    }
-    return {
-      answer: 'Dat weet ik nog niet — typ het antwoord maar, dan onthoud ik het.',
-      matched: false
-    };
-  }
-  function learnFromPair(vraag, antwoord) {
-    vraag = String(vraag || '').trim();
-    antwoord = String(antwoord || '').trim();
-    if (!vraag || !antwoord || normalize(vraag).length < 3) return false;
-    var nq = normalize(vraag);
-    learned = learned.filter(function (x) { return normalize(x.vraag) !== nq; });
-    learned.push({
-      vraag: formatAnswer(vraag),
-      antwoord: formatAnswer(antwoord),
-      time: Date.now()
-    });
-    saveLearned();
-    return true;
-  }
-  function forget(vraag) {
-    var nq = normalize(vraag);
-    var before = learned.length;
-    learned = learned.filter(function (x) { return normalize(x.vraag) !== nq; });
-    if (learned.length !== before) { saveLearned(); return true; }
-    return false;
-  }
-  var lastEl = document.getElementById('nexiLast');
-  var sendBtn = document.getElementById('nexiSend');
-  function showLast(text, isSystem) {
-    lastEl.textContent = text;
-    lastEl.className = 'nexi-last' + (isSystem ? ' system' : '');
-  }
-  function parseCommand(text) {
-    var t = text.trim();
-    if (!t.startsWith('/')) return null;
-    if (t.startsWith('/leer ')) {
-      var rest = t.slice(6);
-      var m = rest.match(/^(.*?)\s*(?:=>|=|:|\|)\s*([\s\S]+)$/);
-      if (!m) return { type: 'unknown', hint: 'Gebruik: /leer vraag = antwoord' };
-      return { type: 'learn', vraag: m[1].trim(), antwoord: m[2].trim() };
-    }
-    if (t.startsWith('/verwijder ')) return { type: 'forget', vraag: t.slice(11).trim() };
-    if (t === '/lijst' || t === '/kennis') return { type: 'list' };
-    if (t === '/help' || t === '/?') return { type: 'help' };
-    return { type: 'unknown', hint: 'Onbekend commando. Typ /help.' };
-  }
-  async function handleSend() {
-    if (thinking) return;
-    var text = nexiInput.value.trim();
-    if (!text) return;
-    var cmd = parseCommand(text);
-    if (cmd) {
-      nexiInput.value = '';
-      if (cmd.type === 'learn') {
-        if (learnFromPair(cmd.vraag, cmd.antwoord)) {
-          showLast('📌 Geleerd: "' + cmd.vraag.slice(0, 48) + '"', true);
-        } else {
-          showLast('Kon niet leren.', true);
-        }
-      } else if (cmd.type === 'forget') {
-        if (forget(cmd.vraag)) showLast('🗑️ Vergeten.', true);
-        else showLast('Niets gevonden.', true);
-      } else if (cmd.type === 'list') {
-        if (!learned.length) showLast('Nog geen geleerde kennis.', true);
-        else {
-          var lines = learned.slice(-6).reverse().map(function (x, i) {
-            return (i + 1) + '. ' + x.vraag.slice(0, 36) + ' → ' + x.antwoord.slice(0, 40);
-          });
-          showLast('📚 ' + lines.join('\n'), true);
-        }
-      } else if (cmd.type === 'help') {
-        showLast('Commando\'s:\n/leer vraag = antwoord\n/verwijder vraag\n/lijst\n/help', true);
-      } else {
-        showLast(cmd.hint || 'Onbekend commando', true);
-      }
-      return;
-    }
-    if (pendingLearn && !looksLikeQuestion(text)) {
-      var lower = text.toLowerCase().trim();
-      if (text.length >= 3 && !SKIP.has(lower)) {
-        if (learnFromPair(pendingLearn, text)) {
-          nexiInput.value = '';
-          showLast('📌 Geleerd!', true);
-          pendingLearn = null;
-          return;
-        }
-      }
-    }
-    pendingLearn = null;
-    nexiInput.value = '';
-    thinking = true;
-    sendBtn.disabled = true;
-    await new Promise(function (r) { setTimeout(r, 220); });
-    var response = getAnswer(text);
-    showLast(response.answer, false);
-    if (!response.matched) pendingLearn = text;
-    else pendingLearn = null;
-    thinking = false;
-    sendBtn.disabled = false;
-    nexiInput.focus();
-  }
-  document.getElementById('nexiForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    handleSend();
-  });
+  async function loadResponses() { try { var res = await fetch('https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt'); if (!res.ok) throw new Error(); var text = await res.text(); qaDatabase = text.split(/\r?\n/).map(function (line) { var i = line.indexOf('='); if (i < 0) return null; var vraag = line.slice(0, i).trim(); var antwoord = line.slice(i + 1).trim(); if (!vraag || !antwoord) return null; return { vraag: vraag, antwoord: antwoord }; }).filter(Boolean); } catch (e) { qaDatabase = []; } }
+  function getAnswer(text) { if (/\b(hoe|wat)\b.*\b(leer|leren|train)/i.test(text) || /leer.*(je|jij|nex)/i.test(text)) { return { answer: 'Ik leer terwijl we praten. Als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht.\n\nHandmatig: /leer vraag = antwoord\nLijst: /lijst', matched: true }; } if (/wat kun je|wat kan je|^help$/i.test(text)) { return { answer: 'Ik ben Nexi. Ik leer van jouw antwoorden.\n\n• Weet ik iets niet → typ het antwoord\n• /leer vraag = antwoord\n• /lijst\n• /verwijder vraag', matched: true }; } var learnedMatch = bestMatch(learned, text); var baseMatch = bestMatch(qaDatabase, text); var match = null, best = 0; if (learnedMatch.match && learnedMatch.score > best) { match = learnedMatch.match; best = learnedMatch.score; } if (baseMatch.match && baseMatch.score > best) { match = baseMatch.match; best = baseMatch.score; } if (match && best >= UNKNOWN_BELOW) { return { answer: match.antwoord, matched: true }; } return { answer: 'Dat weet ik nog niet — typ het antwoord maar, dan onthoud ik het.', matched: false }; }
+  function learnFromPair(vraag, antwoord) { vraag = String(vraag || '').trim(); antwoord = String(antwoord || '').trim(); if (!vraag || !antwoord || normalize(vraag).length < 3) return false; var nq = normalize(vraag); learned = learned.filter(function (x) { return normalize(x.vraag) !== nq; }); learned.push({ vraag: formatAnswer(vraag), antwoord: formatAnswer(antwoord), time: Date.now() }); saveLearned(); return true; }
+  function forget(vraag) { var nq = normalize(vraag); var before = learned.length; learned = learned.filter(function (x) { return normalize(x.vraag) !== nq; }); if (learned.length !== before) { saveLearned(); return true; } return false; }
+  var lastEl = document.getElementById('nexiLast'); var sendBtn = document.getElementById('nexiSend');
+  function showLast(text, isSystem) { lastEl.textContent = text; lastEl.className = 'nexi-last' + (isSystem ? ' system' : ''); }
+  function parseCommand(text) { var t = text.trim(); if (!t.startsWith('/')) return null; if (t.startsWith('/leer ')) { var rest = t.slice(6); var m = rest.match(/^(.*?)\s*(?:=>|=|:|\|)\s*([\s\S]+)$/); if (!m) return { type: 'unknown', hint: 'Gebruik: /leer vraag = antwoord' }; return { type: 'learn', vraag: m[1].trim(), antwoord: m[2].trim() }; } if (t.startsWith('/verwijder ')) return { type: 'forget', vraag: t.slice(11).trim() }; if (t === '/lijst' || t === '/kennis') return { type: 'list' }; if (t === '/help' || t === '/?') return { type: 'help' }; return { type: 'unknown', hint: 'Onbekend commando. Typ /help.' }; }
+  async function handleSend() { if (thinking) return; var text = nexiInput.value.trim(); if (!text) return; var cmd = parseCommand(text); if (cmd) { nexiInput.value = ''; if (cmd.type === 'learn') { if (learnFromPair(cmd.vraag, cmd.antwoord)) { showLast('📌 Geleerd: "' + cmd.vraag.slice(0, 48) + '"', true); } else { showLast('Kon niet leren.', true); } } else if (cmd.type === 'forget') { if (forget(cmd.vraag)) showLast('🗑️ Vergeten.', true); else showLast('Niets gevonden.', true); } else if (cmd.type === 'list') { if (!learned.length) showLast('Nog geen geleerde kennis.', true); else { var lines = learned.slice(-6).reverse().map(function (x, i) { return (i + 1) + '. ' + x.vraag.slice(0, 36) + ' → ' + x.antwoord.slice(0, 40); }); showLast('📚 ' + lines.join('\n'), true); } } else if (cmd.type === 'help') { showLast('Commando\'s:\n/leer vraag = antwoord\n/verwijder vraag\n/lijst\n/help', true); } else { showLast(cmd.hint || 'Onbekend commando', true); } return; } if (pendingLearn && !looksLikeQuestion(text)) { var lower = text.toLowerCase().trim(); if (text.length >= 3 && !SKIP.has(lower)) { if (learnFromPair(pendingLearn, text)) { nexiInput.value = ''; showLast('📌 Geleerd!', true); pendingLearn = null; return; } } } pendingLearn = null; nexiInput.value = ''; thinking = true; sendBtn.disabled = true; await new Promise(function (r) { setTimeout(r, 220); }); var response = getAnswer(text); showLast(response.answer, false); if (!response.matched) pendingLearn = text; else pendingLearn = null; thinking = false; sendBtn.disabled = false; nexiInput.focus(); }
+  document.getElementById('nexiForm').addEventListener('submit', function (e) { e.preventDefault(); handleSend(); });
   showLast('Hoi! Stel me een vraag. Weet ik iets niet, dan leer ik van jouw volgende antwoord.', true);
   loadResponses();
 
-  /* ===== Pico - alleen thuis, anders helemaal niks laten zien ===== */
+  /* ===== Pico - STAP 3 - alleen via plaatje-ping, geen fetch ===== */
   var picoPill = document.getElementById('picoPill');
-  var picoDot = document.getElementById('picoDot');
-  var picoTekst = document.getElementById('picoTekst');
-  var PICO_IP = 'http://192.168.1.179'; // <-- vul hier je Pico IP in uit Thonny!
-  async function checkPico(){
-    try{
-      var res = await fetch(PICO_IP + '/status', { signal: AbortSignal.timeout(2000) });
-      if(!res.ok) throw new Error();
-      var data = await res.json();
-      // Alleen als Pico gevonden is, laten we het blokje zien
+  var picoFrame = document.getElementById('picoFrame');
+  function checkPico(){
+    var img = new Image();
+    img.onload = function(){
       picoPill.style.display = 'flex';
-      if(data.lampjes === 'aan'){
-        picoDot.className = 'pico-dot aan';
-        picoTekst.textContent = '💡 Lampjes AAN • ' + data.tijd;
-      } else {
-        picoDot.className = 'pico-dot uit';
-        picoTekst.textContent = '💡 Lampjes UIT • ' + data.tijd;
-      }
-    }catch(e){
-      // Pico niet gevonden (bijv. op school) -> helemaal niks laten zien
+      picoFrame.src = 'http://192.168.1.179/status?t=' + Date.now();
+    };
+    img.onerror = function(){
       picoPill.style.display = 'none';
-    }
+    };
+    img.src = 'http://192.168.1.179/ping?t=' + Date.now();
   }
   checkPico();
   setInterval(checkPico, 5000);
