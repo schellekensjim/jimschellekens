@@ -1,121 +1,91 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pico Temperatuur</title>
+<meta charset="utf-8">
+<title>Pico BLE Game!</title>
 <style>
-    * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #fff; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
-  .card { width: 100%; max-width: 420px; background: #1e293b; border-radius: 20px; padding: 24px; text-align: center; }
-  h1 { margin: 0 0 4px; font-size: 26px; }
-  p.sub { color: #94a3b8; margin: 0 0 20px; font-size: 14px; }
-  .temp { font-size: 72px; font-weight: 800; line-height: 1; margin: 16px 0 4px; }
-  .temp small { font-size: 28px; color: #94a3b8; }
-  #status { display: inline-block; background: #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; margin: 8px 0 18px; }
-  button { width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
-  #connectBtn { background: #22c55e; color: #052e16; }
-  #connectBtn:disabled { opacity: .6; }
-  #disconnectBtn { background: transparent; color: #fda4af; border: 1px solid #475569; margin-top: 10px; }
-  #history { text-align: left; margin-top: 20px; background: #0f172a; border-radius: 12px; padding: 12px; }
-  #history h3 { margin: 0 0 8px; font-size: 14px; color: #94a3b8; }
-  #historyList { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-  #historyList li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e293b; }
-  #historyList li:last-child { border-bottom: 0; }
-  .uitleg { text-align: left; font-size: 13px; color: #94a3b8; line-height: 1.5; margin-top: 18px; }
-  .error { color: #fda4af; font-size: 13px; margin-top: 10px; }
+body { font-family: sans-serif; text-align: center; background: #222; color: white; }
+#game { width: 320px; height: 400px; background: #111; border: 3px solid #fff; border-radius: 12px; margin: 10px auto; position: relative; overflow: hidden; }
+#speler { position: absolute; bottom: 10px; width: 40px; font-size: 32px; transform: translateX(-50%); }
+.munt { position: absolute; font-size: 22px; transform: translateX(-50%); }
+button { font-size: 20px; padding: 12px 24px; border-radius: 10px; background: #007bff; color: white; border: none; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Pico Temperatuur</h1>
-    <p class="sub">Live via Web Bluetooth, geen app nodig</p>
-    <div class="temp"><span id="tempValue">--.-</span><small> °C</small></div>
-    <div><span id="status">Niet verbonden</span></div>
-    <button id="connectBtn">Verbind met Pico</button>
-    <button id="disconnectBtn" style="display:none;">Verbinding verbreken</button>
-    <div id="error" class="error"></div>
-    <div id="history">
-      <h3>Laatste metingen</h3>
-      <ul id="historyList"><li><span>Nog geen metingen</span><span></span></li></ul>
-    </div>
-    <div class="uitleg">
-      <b>Werkt zo:</b><br>
-            1. Zet je Pico WH aan met de temperatuur-code<br>
-            2. Open deze pagina in <b>Chrome op Mac</b><br>
-            3. Zet Bluetooth aan en tik op Verbind<br>
-            4. Kies <b>Pico-Temp</b> uit de lijst
-    </div>
-  </div>
+<h1>🪙 Pico BLE Game! 🎮</h1>
+<button onclick="verbind()">🔵 Verbind met Pico-Game via BLE</button>
+<div id="info">Nog niet verbonden...</div>
+<div id="game"><div id="speler">😀</div></div>
+<p>GP0 = LINKS &nbsp; GP1 = RECHTS &nbsp; GP3 = GELUID!</p>
 <script>
-const connectBtn = document.getElementById('connectBtn');
-const disconnectBtn = document.getElementById('disconnectBtn');
-const statusEl = document.getElementById('status');
-const tempEl = document.getElementById('tempValue');
-const errorEl = document.getElementById('error');
-const historyList = document.getElementById('historyList');
-let device = null;
-let characteristic = null;
-let history = [];
-function setStatus(t){ statusEl.textContent = t; }
-function addHistory(temp){
-  const now = new Date().toLocaleTimeString('nl-NL');
-  history.unshift({ temp, time: now });
-  history = history.slice(0, 10);
-  historyList.innerHTML = history.map(h => `<li><span>${h.temp.toFixed(1)} °C</span><span>${h.time}</span></li>`).join('');
-}
-function onTemp(event){
-  const value = event.target.value;
-  const temp = value.getFloat32(0, true);
-  tempEl.textContent = temp.toFixed(1);
-  addHistory(temp);
-}
-async function connect(){
-  errorEl.textContent = '';
-  if (!navigator.bluetooth){
-    errorEl.textContent = 'Web Bluetooth wordt niet ondersteund in deze browser. Gebruik Chrome op Mac.';
-    return;
-  }
-  try{
-    setStatus('Verbinden...');
-    connectBtn.disabled = true;
-    device = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: 'Pico-Temp' }, { services: [0x1809] }],
-      optionalServices: [0x1809]
+let speler_x = 50, muntjes = [], score = 0, levens = 3, game_over = false;
+let geluid_char = null;
+let gameDiv = document.getElementById('game');
+let spelerDiv = document.getElementById('speler');
+let infoDiv = document.getElementById('info');
+
+async function verbind() {
+  try {
+    let device = await navigator.bluetooth.requestDevice({
+      filters: [{ name: 'Pico-Game' }],
+      optionalServices: ['1234']
     });
-    device.addEventListener('gattserverdisconnected', () => {
-      setStatus('Verbinding verbroken');
-      connectBtn.disabled = false;
-      connectBtn.style.display = 'block';
-      disconnectBtn.style.display = 'none';
+    let server = await device.gatt.connect();
+    let service = await server.getPrimaryService('1234');
+    let knop_char = await service.getCharacteristic('1235');
+    geluid_char = await service.getCharacteristic('1236');
+    await knop_char.startNotifications();
+    knop_char.addEventListener('characteristicvaluechanged', e => {
+      let links = e.target.value.getUint8(0); // 0 = ingedrukt!
+      let rechts = e.target.value.getUint8(1);
+      if (links === 0) speler_x -= 4;
+      if (rechts === 0) speler_x += 4;
+      if (speler_x < 0) speler_x = 0;
+      if (speler_x > 100) speler_x = 100;
     });
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(0x1809);
-    characteristic = await service.getCharacteristic(0x2A1C);
-    await characteristic.startNotifications();
-    characteristic.addEventListener('characteristicvaluechanged', onTemp);
-    setStatus('Verbonden met ' + (device.name || 'Pico-Temp'));
-    connectBtn.style.display = 'none';
-    disconnectBtn.style.display = 'block';
-  } catch(e){
-    console.error(e);
-    setStatus('Niet verbonden');
-    errorEl.textContent = 'Kon niet verbinden: ' + e.message;
-    connectBtn.disabled = false;
+    infoDiv.innerHTML = 'Verbonden! Spelen!';
+    setInterval(game_loop, 100);
+  } catch(e) {
+    infoDiv.innerHTML = 'Fout: ' + e;
   }
 }
-async function disconnect(){
-  try{
-    if (characteristic) { await characteristic.stopNotifications(); }
-    if (device && device.gatt.connected) { device.gatt.disconnect(); }
-  } catch(e){ console.error(e); }
-  setStatus('Niet verbonden');
-  connectBtn.style.display = 'block';
-  connectBtn.disabled = false;
-  disconnectBtn.style.display = 'none';
+
+function game_loop() {
+  if (game_over) return;
+  if (Math.random() < 0.1) muntjes.push([Math.random()*90+5, 0]);
+  let nieuwe = [];
+  muntjes.forEach(m => {
+    m[1] += 4;
+    if (m[1] >= 85 && Math.abs(m[0] - speler_x) < 10) {
+      score++;
+      if (geluid_char) geluid_char.writeValue(new Uint8Array([1])); // muntje geluid op Pico!
+      if (score % 5 === 0) infoDiv.innerHTML += ' Level gehaald! ';
+    } else if (m[1] >= 100) {
+      levens--;
+      if (levens <= 0) {
+        game_over = true;
+        if (geluid_char) geluid_char.writeValue(new Uint8Array([2])); // game over geluid!
+      }
+    } else nieuwe.push(m);
+  });
+  muntjes = nieuwe;
+  // Tekenen
+  spelerDiv.style.left = speler_x + '%';
+  if (game_over) {
+    infoDiv.innerHTML = 'GAME OVER! Score: ' + score;
+    spelerDiv.innerHTML = '😵';
+  } else {
+    infoDiv.innerHTML = 'Score: ' + score + ' | Levens: ' + levens;
+  }
+  document.querySelectorAll('.munt').forEach(e => e.remove());
+  muntjes.forEach(m => {
+    let d = document.createElement('div');
+    d.className = 'munt'; d.innerHTML = '🪙';
+    d.style.left = m[0] + '%';
+    d.style.top = (m[1]/100*400) + 'px';
+    gameDiv.appendChild(d);
+  });
 }
-connectBtn.addEventListener('click', connect);
-disconnectBtn.addEventListener('click', disconnect);
 </script>
 </body>
 </html>
